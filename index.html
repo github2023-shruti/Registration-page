@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Page</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; background:#f4f4f4; display:flex; justify-content:center; align-items:center; height:100vh;">
+
+    <form id="registrationForm" style="background:#fff; padding:20px; border-radius:10px; box-shadow:0px 4px 10px rgba(0,0,0,0.1); width:300px;">
+        <h1 style="text-align:center; color:#333; font-size:22px;">Registration Page</h1>
+
+        <label for="username" style="font-weight:bold;">Username:</label><br>
+        <input type="text" id="username" name="username" required style="width:100%; padding:8px; margin:5px 0 15px; border:1px solid #ccc; border-radius:5px;">
+
+        <label for="email" style="font-weight:bold;">Email:</label><br>
+        <input type="email" id="email" name="email" required style="width:100%; padding:8px; margin:5px 0 15px; border:1px solid #ccc; border-radius:5px;">
+
+        <label for="phone" style="font-weight:bold;">Phone:</label><br>
+        <input type="tel" id="phone" name="phone" required style="width:100%; padding:8px; margin:5px 0 15px; border:1px solid #ccc; border-radius:5px;">
+
+        <label for="dob" style="font-weight:bold;">Date of Birth:</label><br>
+        <input type="date" id="dob" name="dob" required style="width:100%; padding:8px; margin:5px 0 15px; border:1px solid #ccc; border-radius:5px;">
+
+        <label style="font-weight:bold;">Gender:</label><br>
+        <input type="radio" name="gender" value="female" required> Female
+        <input type="radio" name="gender" value="male" required> Male
+        <br><br>
+
+        <label for="password" style="font-weight:bold;">Password:</label><br>
+        <input type="password" id="password" name="password" required style="width:100%; padding:8px; margin:5px 0 15px; border:1px solid #ccc; border-radius:5px;">
+
+        <label for="confirm-password" style="font-weight:bold;">Confirm Password:</label><br>
+        <input type="password" id="confirm-password" name="confirm-password" required style="width:100%; padding:8px; margin:5px 0 15px; border:1px solid #ccc; border-radius:5px;">
+
+        <div style="text-align:center;">
+            <button type="submit" style="background:#28a745; color:#fff; padding:10px 15px; border:none; border-radius:5px; cursor:pointer; margin-right:10px;">
+        Register
+      </button>
+            <button type="reset" style="background:#dc3545; color:#fff; padding:10px 15px; border:none; border-radius:5px; cursor:pointer;">
+        Reset
+      </button>
+        </div>
+    </form>
+
+    <script>
+        document.getElementById("registrationForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let username = document.getElementById("username").value;
+            let email = document.getElementById("email").value;
+            let phone = document.getElementById("phone").value;
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirm-password").value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            alert("Registration Successful!\nUsername: " + username + "\nEmail: " + email + "\nPhone: " + phone);
+        });
+    </script>
+
+</body>
+
+</html>
